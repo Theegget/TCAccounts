@@ -5,7 +5,7 @@ import {
   verifyRegistrationResponse,
 } from "@simplewebauthn/server";
 
-const rpId = "accounts.theegget.com";
+const rpId = "accounts.theegget.net";
 const origin = "https://" + rpId;
 const noncePattern = /^[A-Za-z0-9_-]{43}$/;
 const credentialPattern = /^[A-Za-z0-9_-]{1,1400}$/;
