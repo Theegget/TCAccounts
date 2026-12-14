@@ -1,4 +1,4 @@
-export const ACCOUNTS = "https://accounts.theegget.com";
+export const ACCOUNTS = "https://accounts.theegget.net";
 export const API = "https://api.theegget.com";
 export const MCP = API + "/mcp";
 export const PLUGIN_CLIENT = "tc_oK5-31gMHQJHI8IwBGBAiOJYWFbD0Gv2";
