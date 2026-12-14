@@ -39,7 +39,7 @@ const readReply=async()=>{const reply=[];while(true){const end=lines.findIndex(l
 const command=async(line,expected)=>{await writer.write(enc.encode(line+"\r\n"));const result=await readReply();if(!expected.includes(Number(result.slice(0,3))))throw new Error("SMTP command failed with response "+result.slice(0,3));return result};
 try{
 const greeting=await readReply();if(!greeting.startsWith("220"))throw new Error("SMTP greeting failed");
-await command("EHLO accounts.theegget.com",[250]);
+await command("EHLO accounts.theegget.net",[250]);
 await command("AUTH LOGIN",[334]);
 await command(base64Text(env.IONOS_SMTP_USER),[334]);
 await command(base64Text(env.IONOS_SMTP_PASSWORD),[235]);
@@ -66,7 +66,7 @@ const readReply=async()=>{while(true){const end=lines.findIndex(line=>/^\d{3} /.
 const command=async(line,expected)=>{await writer.write(enc.encode(line+"\r\n"));const result=await readReply();if(!expected.includes(Number(result.slice(0,3))))throw new Error("SMTP command failed with response "+result.slice(0,3));return result};
 try{
 const greeting=await readReply();if(!greeting.startsWith("220"))throw new Error("SMTP greeting failed");
-await command("EHLO accounts.theegget.com",[250]);await command("AUTH LOGIN",[334]);await command(base64Text(env.IONOS_SMTP_USER),[334]);await command(base64Text(env.IONOS_SMTP_PASSWORD),[235]);
+await command("EHLO accounts.theegget.net",[250]);await command("AUTH LOGIN",[334]);await command(base64Text(env.IONOS_SMTP_USER),[334]);await command(base64Text(env.IONOS_SMTP_PASSWORD),[235]);
 await command("MAIL FROM:<"+from+">",[250]);await command("RCPT TO:<"+String(user.email).replace(/[\r\n<>]/g,"")+">",[250,251]);await command("DATA",[354]);
 const boundary="tc-event-"+crypto.randomUUID(),encodedSubject="=?UTF-8?B?"+btoa(unescape(encodeURIComponent(subject)))+"?=";
 const mime=["From: Theegget Creations <"+from+">","To: <"+String(user.email).replace(/[\r\n<>]/g,"")+">","Subject: "+encodedSubject,"MIME-Version: 1.0",'Content-Type: multipart/alternative; boundary="'+boundary+'"',"","--"+boundary,"Content-Type: text/plain; charset=UTF-8","Content-Transfer-Encoding: base64","",b64(message),"--"+boundary,"Content-Type: text/html; charset=UTF-8","Content-Transfer-Encoding: base64","",b64('<div style="font-family:Arial,sans-serif;line-height:1.6;color:#202124">'+html+'</div>'),"--"+boundary+"--",""].join("\r\n");
@@ -77,9 +77,9 @@ await writer.write(enc.encode(mime+"\r\n.\r\n"));const accepted=await readReply(
 async function sendPasswordChangedEmail(env,user){
 if(!env.IONOS_SMTP_USER||!env.IONOS_SMTP_PASSWORD)throw new Error("IONOS SMTP secrets are missing");
 const host=env.IONOS_SMTP_HOST||"smtp.ionos.com",from=env.IONOS_SMTP_FROM||"notify@theegget.com",port=Number(env.IONOS_SMTP_PORT||465);
-const plain="hello "+user.username+"\r\n\r\nYour password has been changed.\r\n\r\nIf this was not you, secure your account now: https://accounts.theegget.com\r\nIf you have lost access to your account, contact support (support@theegget.com).\r\n\r\nBest, TC";
+const plain="hello "+user.username+"\r\n\r\nYour password has been changed.\r\n\r\nIf this was not you, secure your account now: https://accounts.theegget.net\r\nIf you have lost access to your account, contact support (support@theegget.com).\r\n\r\nBest, TC";
 const safeName=String(user.username).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const html="<div style=\"font-family:Arial,sans-serif;line-height:1.6;color:#202124\"><p>hello "+safeName+"</p><p>Your password has been changed.</p><p>If this was not you, <a href=\"https://accounts.theegget.com\">secure your account now</a>.</p><p>If you have lost access to your account, contact support (<a href=\"mailto:support@theegget.com\">support@theegget.com</a>).</p><p>Best, TC</p></div>";
+const html="<div style=\"font-family:Arial,sans-serif;line-height:1.6;color:#202124\"><p>hello "+safeName+"</p><p>Your password has been changed.</p><p>If this was not you, <a href=\"https://accounts.theegget.net\">secure your account now</a>.</p><p>If you have lost access to your account, contact support (<a href=\"mailto:support@theegget.com\">support@theegget.com</a>).</p><p>Best, TC</p></div>";
 const socket=connect({hostname:host,port},{secureTransport:"on",allowHalfOpen:false});
 const writer=socket.writable.getWriter(),reader=socket.readable.getReader(),decoder=new TextDecoder();
 let pending="",lines=[];
@@ -87,7 +87,7 @@ const readReply=async()=>{const reply=[];while(true){const end=lines.findIndex(l
 const command=async(line,expected)=>{await writer.write(enc.encode(line+"\r\n"));const result=await readReply();if(!expected.includes(Number(result.slice(0,3))))throw new Error("SMTP command failed with response "+result.slice(0,3));return result};
 try{
 const greeting=await readReply();if(!greeting.startsWith("220"))throw new Error("SMTP greeting failed");
-await command("EHLO accounts.theegget.com",[250]);
+await command("EHLO accounts.theegget.net",[250]);
 await command("AUTH LOGIN",[334]);
 await command(base64Text(env.IONOS_SMTP_USER),[334]);
 await command(base64Text(env.IONOS_SMTP_PASSWORD),[235]);
@@ -554,7 +554,7 @@ if(url.pathname==="/api/logout"&&request.method==="POST"){const t=getCookie(requ
 if(url.pathname==="/api/accounts"&&request.method==="GET"){try{const u=await session(request,env);return u?firstPartyJson(request,{user:{id:u.user_id,username:u.username,email:u.email,status:u.status},message:"Signed in to TC Accounts."}):firstPartyJson(request,{error:"not_authenticated"},401)}catch(e){console.error("TC Accounts accounts lookup failed:",String(e?.message||e));return firstPartyJson(request,{error:"accounts_unavailable"},503)}}
 if(url.pathname==="/api/account-slots"&&request.method==="GET"){try{const values=new Map((request.headers.get("cookie")||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>{const i=v.indexOf("=");return i<0?["",""]:[v.slice(0,i),v.slice(i+1)]}));const candidates=[];const mainToken=values.get(COOKIE);if(mainToken)candidates.push({slot:0,token:mainToken});for(const [name,token] of values){const match=name.match(/^tc_session_u([0-9]+)$/);if(match){const slot=Number(match[1]);if(Number.isSafeInteger(slot)&&slot>=2)candidates.push({slot,token})}}candidates.sort((a,b)=>a.slot-b.slot);const slots=[];for(const candidate of candidates){const account=await env.TC.prepare("SELECT s.user_id,u.username,u.email,u.status FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id_hash=? AND s.expires_at>? AND u.status=?").bind(await hash(candidate.token),new Date().toISOString(),"active").first();if(account)slots.push({slot:candidate.slot,user:{id:account.user_id,username:account.username,email:account.email,status:account.status}})}return firstPartyJson(request,{slots})}catch(e){console.error("TC account slot lookup failed:",String(e?.message||e));return firstPartyJson(request,{error:"account_slots_unavailable"},503)}}
 
-if(url.pathname==="/.well-known/oauth-authorization-server"&&request.method==="GET"){return json({issuer:ACCOUNTS,authorization_response_iss_parameter_supported:true,token_endpoint_auth_methods_supported:["none"],authorization_endpoint:"https://accounts.theegget.com/oauth/authorize",token_endpoint:"https://accounts.theegget.com/oauth/token",userinfo_endpoint:"https://accounts.theegget.com/oauth/userinfo",revocation_endpoint:"https://accounts.theegget.com/oauth/revoke",response_types_supported:["code"],grant_types_supported:["authorization_code"],code_challenge_methods_supported:["S256"],scopes_supported:OAUTH_SCOPES})}
+if(url.pathname==="/.well-known/oauth-authorization-server"&&request.method==="GET"){return json({issuer:ACCOUNTS,authorization_response_iss_parameter_supported:true,token_endpoint_auth_methods_supported:["none"],authorization_endpoint:"https://accounts.theegget.net/oauth/authorize",token_endpoint:"https://accounts.theegget.net/oauth/token",userinfo_endpoint:"https://accounts.theegget.net/oauth/userinfo",revocation_endpoint:"https://accounts.theegget.net/oauth/revoke",response_types_supported:["code"],grant_types_supported:["authorization_code"],code_challenge_methods_supported:["S256"],scopes_supported:OAUTH_SCOPES})}
 if(url.pathname==="/api/profile"&&request.method==="PATCH"){
 const u=await session(request,env);if(!u)return firstPartyJson(request,{error:"not_authenticated"},401);
 const b=await body(request)||{},bio=typeof b.bio==="string"?b.bio.trim():"",avatar=typeof b.avatar_url==="string"?b.avatar_url.trim():"",banner=typeof b.banner_url==="string"?b.banner_url.trim():"",display=typeof b.display_name==="string"?b.display_name.trim():"",locale=typeof b.locale==="string"?b.locale.trim():"en";
