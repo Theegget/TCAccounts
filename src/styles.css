@@ -23,3 +23,12 @@ form{display:grid;gap:16px}.field{display:grid;gap:8px;font-size:11px;font-weigh
 @media(max-width:560px){.dashboard-panel .profile{grid-template-columns:minmax(0,1fr)}}
 
 .account-switcher{border:1px solid #2b2b2b;border-radius:10px;padding:13px;margin:18px 0;background:#0c0c0c}.account-switcher-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.account-switcher-heading strong{font-size:12px}.account-switcher-heading button{border:1px solid #454545;background:#171717;color:#eee;border-radius:7px;padding:8px 10px;font-size:10px;font-weight:600}.account-switcher-heading button:disabled{opacity:.5;cursor:wait}.account-slot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 8px;border-top:1px solid #222}.account-slot.active{background:#171717;border-radius:7px}.account-slot>a{display:flex;flex-direction:column;gap:4px;min-width:0}.account-slot>a span{font-size:12px;font-weight:600;overflow-wrap:anywhere}.account-slot>a small{font-size:10px;color:#888}.account-slot .text-button{flex:none}
+
+/* Simple TC style */
+:root, h1, h2, .tc-mark { font-family: Arial, sans-serif; letter-spacing: normal; }
+body, .auth-shell, .panel, .notice, .oauth-client, .account-switcher { background: black; color: white; border-radius: 0; box-shadow: none; }
+.panel { border: 1px solid white; }
+button, .button, .button.secondary, .account-actions button, .account-actions a, .account-switcher-heading button, .switch-copy button, .text-button { background: black; color: white; border: 1px solid white; border-radius: 0; padding: 10px; transition: none; }
+button:hover:not(:disabled), .button:hover, .button.secondary:hover, .account-actions a:hover, .account-actions button:hover, .text-button:hover { background: gray; color: white; }
+.field input, .field textarea, .tc-mark, .profile { border-radius: 0; }
+.field input, .field textarea { background: black; border: 1px solid white; }
