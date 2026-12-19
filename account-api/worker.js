@@ -3,7 +3,7 @@ import { ACCOUNTS, API, MCP, READ_GRANTS, resourceHash } from "../worker/oauth-r
 const editable = {display_name: 80, bio: 500, avatar_url: 2048, banner_url: 2048};
 const supported = [...new Set([...Object.values(READ_GRANTS).flat(), "profile.write"])];
 const supportedVersions = ["2025-11-25", "2025-06-18", "2025-03-26"];
-const allowedOrigins = new Set([API, ACCOUNTS, "https://chatgpt.com", "https://platform.openai.com", "https://dev.theegget.com"]);
+const allowedOrigins = new Set([API, ACCOUNTS, "https://chatgpt.com", "https://platform.openai.com", "https://dev.theegget.net"]);
 const emptySchema = {type: "object", properties: {}, additionalProperties: false};
 const profileSchema = {type:"object", minProperties:1, additionalProperties:false, properties:
   Object.fromEntries(Object.entries(editable).map(([key, maxLength])=>[key, {type:"string",maxLength}]))};
