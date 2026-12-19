@@ -14,9 +14,9 @@ const historyLabels = {
   passkey_added:"Passkey added",passkey_removed:"Passkey removed"
 };
 const services = {
-  social:["Theegget’s Social","https://social.theegget.com"], chat:["TC Chat","https://chat.theegget.com"],
-  sites:["TC Sites","https://sites.theegget.com"], dev:["TC Dev","https://dev.theegget.com"],
-  admin:["TC Admin","https://admin.theegget.com"]
+  social:["Theegget’s Social","https://social.theegget.net"], chat:["TC Chat","https://chat.theegget.net"],
+  sites:["TC Sites","https://sites.theegget.net"], dev:["TC Dev","https://dev.theegget.net"],
+  admin:["TC Admin","https://admin.theegget.net"]
 };
 
 function useAccountData(request,path) {
