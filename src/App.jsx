@@ -43,7 +43,7 @@ function getReturnTo() {
         target.protocol === "https:" &&
         !target.username &&
         !target.password &&
-        ["panel-eggser.theegget.com", "panel.eggser.theegget.com"].includes(target.hostname)
+        ["panel-eggser.theegget.net", "panel.eggser.theegget.net"].includes(target.hostname)
       ) {
         return window.location.pathname + window.location.search;
       }
