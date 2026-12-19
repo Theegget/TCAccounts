@@ -1,7 +1,7 @@
 const prefix = "/api/account";
 const serviceDomains = new Map([
-  ["social.theegget.com","social"],["chat.theegget.com","chat"],["sites.theegget.com","sites"],
-  ["dev.theegget.com","dev"],["admin.theegget.com","admin"],
+  ["social.theegget.net","social"],["chat.theegget.net","chat"],["sites.theegget.net","sites"],
+  ["dev.theegget.net","dev"],["admin.theegget.net","admin"],
 ]);
 const recoveryPattern = /^TC-[A-Z2-7]{4}(?:-[A-Z2-7]{4}){5}$/;
 const deviceLifetime = 90 * 24 * 60 * 60;
