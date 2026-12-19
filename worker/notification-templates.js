@@ -16,7 +16,7 @@ Best, TC`
 Your Sub-Account has been converted to a personal sub-account as requested.
 
 If this wasn't you then contact:
-support@theegget.com
+support@theegget.net
 
 If this was you you can safely ignore this email
 
@@ -29,7 +29,7 @@ Best, TC`
 Your Sub-Account has been converted to a shared sub-account as requested.
 
 If this wasn't you then contact:
-support@theegget.com
+support@theegget.net
 
 If this was you you can safely ignore this email
 
@@ -41,7 +41,7 @@ Best, TC`
 
 A sub account with the username @${subusername} has been created under your account as requested for ${service}
 
-If you did not request this contact support@theegget.com
+If you did not request this contact support@theegget.net
 
 Best, TC`
   },
@@ -51,7 +51,7 @@ Best, TC`
 
 The sub account @${subusername} associated with ${service} has been permanently banned from ${service}
 
-If you believe this action was made in error, please contact support@theegget.com
+If you believe this action was made in error, please contact support@theegget.net
 
 Best, TC`
   },
@@ -89,7 +89,7 @@ Best, TC`
 
 Your TC account has entered the recovery stage following the 14-day deletion waiting period.
 
-You can still recover your account by contacting TC Support at support@theegget.com.
+You can still recover your account by contacting TC Support at support@theegget.net.
 
 If you intended to permanently delete your account, no further action is required.
 
